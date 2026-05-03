@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Farmer or Admin profile settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "village": { "type": "string" },
+        "farmingExperience": { "type": "string" },
+        "role": { "type": "string", "enum": ["farmer", "admin"] },
+        "language": { "type": "string", "enum": ["hindi", "english", "local"] },
+        "trustScore": { "type": "number" },
+        "totalEarnings": { "type": "number" },
+        "totalCarbonCredits": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "phoneNumber", "role"]
+    },
+    "Land": {
+      "title": "Land",
+      "description": "Farm land boundary and identification.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "area": { "type": "number" },
+        "boundary": { 
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lat": { "type": "number" },
+              "lng": { "type": "number" }
+            }
+          }
+        },
+        "cropType": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "area", "boundary"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Daily farming activity logged for carbon credits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["ploughing", "irrigation", "fertilizer", "sowing", "harvesting"] },
+        "photoUrl": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" }
+          }
+        },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "carbonCreditsEarned": { "type": "number" },
+        "earningsEst": { "type": "number" }
+      },
+      "required": ["id", "userId", "type", "photoUrl", "location", "timestamp", "status"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles for farmers and admins."
+    },
+    "lands/{landId}": {
+      "schema": "Land",
+      "description": "Stored land mapping data."
+    },
+    "activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Logged activities for verification."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "KiSaaN: Farm & Carbon",
+  "description": "A comprehensive mobile-first SaaS for farmers to track activities, map land, and earn carbon credits through sustainable practices. Verified AI-powered farming log.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}
